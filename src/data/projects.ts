@@ -36,7 +36,8 @@ export const projects: Project[] = [
     ],
     technologies: ['Python', 'FastAPI', 'LangGraph', 'Next.js', 'ChromaDB', 'RAG'],
     role: 'Full-Stack Engineer',
-      github: 'https://github.com/Swanand08/Launchpad-AI-Multi-Agent-Startup-Builder',
+    github: 'https://github.com/Swanand08/Launchpad-AI-Multi-Agent-Startup-Builder',
+    visual: '/images/launchpad%20ai.png',
   },
   {
     id: 'gurukul-ai',
@@ -60,7 +61,8 @@ export const projects: Project[] = [
     ],
     technologies: ['Python', 'Claude API', 'React', 'D3.js'],
     role: 'Full-Stack Engineer',
-      github: 'https://github.com/Swanand08/gurukul-ai',
+    github: 'https://github.com/Swanand08/gurukul-ai',
+    visual: '/images/gurukul%20ai%20.jpeg',
   },
   {
     id: 'mednav',
@@ -83,6 +85,7 @@ export const projects: Project[] = [
     ],
     technologies: ['React', 'Tailwind', 'FastAPI', 'Gemini API'],
     role: 'Frontend & UI/UX Engineer (3-person team)',
-      github: 'https://github.com/Swanand08/Med-Nav',
+    github: 'https://github.com/Swanand08/Med-Nav',
+    visual: '/images/mednav.png',
   },
 ];

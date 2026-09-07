@@ -115,24 +115,25 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         </motion.div>
       </div>
 
-      {/* Visual Placeholder */}
+      {/* Project visual */}
       <div
-        className={`relative h-96 bg-gradient-to-br from-gray-800/50 to-gray-900/50 border border-gray-700/50 rounded-xl overflow-hidden ${
+        className={`relative h-80 sm:h-96 bg-gray-900 border border-gray-700/50 rounded-xl overflow-hidden group ${
           isEven ? 'lg:order-2' : 'lg:order-1'
         }`}
       >
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="text-center">
-            <div className="text-6xl mb-4 font-light text-gray-600">
-              {index === 0 && '🚀'}
-              {index === 1 && '📚'}
-              {index === 2 && '🏥'}
-            </div>
-            <p className="text-gray-500 font-light">{project.title}</p>
-            <p className="text-gray-600 text-sm mt-2">{project.subtitle}</p>
+        {project.visual ? (
+          <img
+            src={project.visual}
+            alt={`${project.title} project visual`}
+            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          />
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center text-gray-500">
+            {project.title}
           </div>
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-gray-950/50 to-transparent pointer-events-none" />
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-gray-950/70 via-transparent to-transparent pointer-events-none" />
+        <p className="absolute bottom-5 left-6 text-sm text-white/80 font-light">{project.title}</p>
       </div>
     </motion.div>
   );

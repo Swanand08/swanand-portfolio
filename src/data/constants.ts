@@ -2,6 +2,7 @@ export const SOCIAL_LINKS = {
   github: 'https://github.com/Swanand08',
   linkedin: 'https://www.linkedin.com/in/swanand-nalawade',
   email: 'swanandnalawade06@gmail.com',
+  phone: '+91 9975309209',
 };
 
 export const RESUME_URL = '/resume.pdf';

@@ -25,6 +25,33 @@ export function BeyondCodeSection() {
           </p>
         </motion.div>
 
+        <motion.div
+          className="grid grid-cols-1 lg:grid-cols-5 gap-6 mb-20"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true, margin: '-100px' }}
+        >
+          <div className="lg:col-span-2 relative h-[28rem] overflow-hidden rounded-xl border border-gray-700/50 bg-gray-900 group">
+            <img
+              src="/images/swanand.jpeg"
+              alt="Swanand in a professional portrait"
+              className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-gray-950/80 via-transparent to-transparent" />
+            <p className="absolute bottom-5 left-6 text-sm text-white/80">The person behind the work</p>
+          </div>
+          <div className="lg:col-span-3 relative h-[28rem] overflow-hidden rounded-xl border border-gray-700/50 bg-gray-900 group">
+            <img
+              src="/images/swanand%20football.jpeg"
+              alt="Swanand holding a football trophy"
+              className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-gray-950/80 via-transparent to-transparent" />
+            <p className="absolute bottom-5 left-6 text-sm text-white/80">Leadership beyond the screen</p>
+          </div>
+        </motion.div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
           {leadership.map((role, index) => (
             <motion.div

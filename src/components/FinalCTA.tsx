@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { Mail, Phone } from 'lucide-react';
 import { SOCIAL_LINKS } from '../data/constants';
 
 export function FinalCTA() {
@@ -87,6 +88,23 @@ export function FinalCTA() {
               Connect on LinkedIn
             </a>
           </motion.div>
+
+          <div className="mt-12 flex flex-col items-center justify-center gap-4 text-sm sm:flex-row sm:gap-8">
+            <a
+              href={`mailto:${SOCIAL_LINKS.email}`}
+              className="inline-flex items-center gap-2 text-gray-300 transition-colors hover:text-white"
+            >
+              <Mail size={17} aria-hidden="true" />
+              <span>{SOCIAL_LINKS.email}</span>
+            </a>
+            <a
+              href={`tel:${SOCIAL_LINKS.phone.replace(/\s/g, '')}`}
+              className="inline-flex items-center gap-2 text-gray-300 transition-colors hover:text-white"
+            >
+              <Phone size={17} aria-hidden="true" />
+              <span>{SOCIAL_LINKS.phone}</span>
+            </a>
+          </div>
         </div>
       </motion.div>
     </section>
