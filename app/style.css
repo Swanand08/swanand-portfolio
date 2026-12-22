@@ -333,7 +333,8 @@ small,
   height: 100%;
   color: color-mix(in srgb, var(--blue) 48%, transparent);
 }
-.portrait img {
+.portrait img,
+.portrait .cut {
   position: absolute;
   left: 50%;
   transform: translateX(-48%);
@@ -343,6 +344,8 @@ small,
   filter: grayscale(1) contrast(1.08);
 }
 .cut {
+  background: url("/media/48") center / contain no-repeat;
+  aspect-ratio: 2/3;
   clip-path: url(#shape);
 }
 .portrait img.replacement {
@@ -688,7 +691,8 @@ textarea {
   .hero .button {
     padding: 10px 14px;
   }
-  .portrait img {
+  .portrait img,
+  .portrait .cut {
     height: 94%;
     top: 5%;
   }
@@ -747,7 +751,8 @@ textarea {
     margin: -5px -5% 0;
     right: auto;
   }
-  .portrait img {
+  .portrait img,
+  .portrait .cut {
     height: 108%;
     top: -3%;
   }
@@ -978,5 +983,31 @@ textarea {
   footer.wrap {
     content-visibility: auto;
     contain-intrinsic-size: auto 470px;
+  }
+}
+
+/* The default phone artwork is the same composition rendered once.
+   Custom profile uploads retain their own responsive crop. */
+@media (max-width: 700px) {
+  .portrait.original {
+    background: none;
+  }
+  .portrait.original::before,
+  .portrait.original .system {
+    display: none;
+  }
+  .portrait.original .cut {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    clip-path: none;
+    filter: none;
+    mask-image: none;
+    transform: none;
+    background-image: url("/media/48?layout=phone-dark");
+  }
+  [data-theme="light"] .portrait.original .cut {
+    background-image: url("/media/48?layout=phone-light");
   }
 }

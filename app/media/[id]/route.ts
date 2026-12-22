@@ -16,9 +16,19 @@ export async function GET(
       )[0]
     : null;
   const pdf = e.section === "resume";
+  const layout = new URL(req.url).searchParams.get("layout");
+  const original = id === "48" && e.source === "Owner archive #48";
+  const file =
+    original && layout === "phone-dark"
+      ? "portrait-dark"
+      : original && layout === "phone-light"
+        ? "portrait-light"
+        : id;
   const bytes = saved?.bin
     ? Buffer.from(saved.bin, "base64")
-    : await readFile(process.cwd() + "/media/" + id + (pdf ? ".pdf" : ".webp"));
+    : await readFile(
+        process.cwd() + "/media/" + file + (pdf ? ".pdf" : ".webp"),
+      );
   const filename =
     !saved?.bin && id === "software-cv"
       ? "swanand main resume.pdf"

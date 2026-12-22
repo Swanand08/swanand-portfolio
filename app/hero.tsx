@@ -8,8 +8,9 @@ import {
 } from "lucide-react";
 import { asset, type Entry } from "@/lib/content";
 function Portrait({ image }: { image: Entry }) {
+  const original = image.id === "48" && image.source === "Owner archive #48";
   return (
-    <div className="portrait">
+    <div className={original ? "portrait original" : "portrait"}>
       <svg className="system" viewBox="0 0 600 600" aria-hidden="true">
         <defs>
           <clipPath id="shape" clipPathUnits="objectBoundingBox">
@@ -40,16 +41,16 @@ function Portrait({ image }: { image: Entry }) {
           <circle cx="498" cy="200" r="4" />
         </g>
       </svg>
-      <img
-        className={
-          image.id === "48" && image.source === "Owner archive #48"
-            ? "cut"
-            : "replacement"
-        }
-        fetchPriority="high"
-        src={asset(image)}
-        alt={image.title}
-      />
+      {original ? (
+        <div className="cut" role="img" aria-label={image.title} />
+      ) : (
+        <img
+          className="replacement"
+          fetchPriority="high"
+          src={asset(image)}
+          alt={image.title}
+        />
+      )}
       <span className="coord">
         <MapPin size={15} /> Pune, India
       </span>

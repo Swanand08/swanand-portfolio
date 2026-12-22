@@ -34,7 +34,10 @@ test("public pages and recruiter paths", async ({ page, request }) => {
     );
   }
   await page.getByLabel("Switch theme").click();
-  await page.getByRole("link", { name: "Recruiter view", exact: true }).first().click();
+  await page
+    .getByRole("link", { name: "Recruiter view", exact: true })
+    .first()
+    .click();
   await page.locator(".filters").getByText("Electronics & hardware").click();
   await expect(page).toHaveURL(/track=hardware/);
   await expect(page.locator(".project")).toHaveCount(3);
