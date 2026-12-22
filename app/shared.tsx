@@ -1,3 +1,4 @@
+import { Plate } from "./plates";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -73,20 +74,26 @@ export function Header({ page, visible }: { page: string; visible: string[] }) {
   );
 }
 type List = { items: Entry[] };
-export function Projects({ items }: List) {
+export function Projects({
+  items,
+  compact = false,
+}: List & { compact?: boolean }) {
   return (
-    <div className="grid">
+    <div className={compact ? "grid brief" : "showcase"}>
       {items.map((e) => (
         <a className="project" key={e.id} href={pathFor(e)}>
-          <div className="row">
-            <small>
-              {e.track === "all" ? "Software & hardware" : tracks[e.track]}
-            </small>
-            <ArrowUpRight size={19} />
+          {!compact && <Plate e={e} />}
+          <div className="projectCopy">
+            <div className="row">
+              <small>
+                {e.track === "all" ? "Software & hardware" : tracks[e.track]}
+              </small>
+              <ArrowUpRight size={19} />
+            </div>
+            <h3>{e.title}</h3>
+            <p>{e.label}</p>
+            <small>{[e.status, e.role].filter(Boolean).join(" · ")}</small>
           </div>
-          <h3>{e.title}</h3>
-          <p>{e.label}</p>
-          <small>{[e.status, e.role].filter(Boolean).join(" · ")}</small>
         </a>
       ))}
     </div>

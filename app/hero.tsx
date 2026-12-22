@@ -1,11 +1,4 @@
-import {
-  ArrowRight,
-  ArrowUpRight,
-  FileText,
-  CodeXml,
-  Cpu,
-  MapPin,
-} from "lucide-react";
+import { ArrowRight, FileText, MapPin } from "lucide-react";
 import { asset, type Entry } from "@/lib/content";
 function Portrait({ image }: { image: Entry }) {
   const original = image.id === "48" && image.source === "Owner archive #48";
@@ -60,13 +53,17 @@ function Portrait({ image }: { image: Entry }) {
 export function Hero({ profile, image }: { profile: Entry; image?: Entry }) {
   return (
     <div className="hero">
+      <div className="wake" aria-hidden="true" />
       <div className="intro">
+        <div className="edition">
+          <b>06</b> Engineered in motion
+        </div>
         <div className="availability">
           <i />
           {profile.status}
         </div>
         <h1>
-          {profile.title.split(" ")[0]}
+          <strong>{profile.title.split(" ")[0]}</strong>
           <br />
           <span>{profile.title.split(" ").slice(1).join(" ")}</span>
         </h1>
@@ -77,6 +74,8 @@ export function Hero({ profile, image }: { profile: Entry; image?: Entry }) {
               {x.replace(/\.$/, "")}
             </span>
           ))}
+          <b> / </b>
+          <span>Aspiring entrepreneur</span>
         </h2>
         <p>{profile.body}</p>
         <div className="row">
@@ -89,80 +88,9 @@ export function Hero({ profile, image }: { profile: Entry; image?: Entry }) {
         </div>
       </div>
       {image && <Portrait image={image} />}
-    </div>
-  );
-}
-function Diagram({ hardware: h }: { hardware: boolean }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 240 170"
-      className="diagram"
-      fill="none"
-      stroke="currentColor"
-    >
-      {h ? (
-        <g transform="translate(127 85) rotate(-30) skewX(18) scale(1 .82)">
-          {[0, 90, 180, 270].map((a) => (
-            <g key={a} transform={"rotate(" + a + ")"}>
-              {[-3, -2, -1, 0, 1, 2, 3].map((n) => (
-                <path
-                  key={n}
-                  d={
-                    "M" +
-                    n * 8 +
-                    " -38v-16 l" +
-                    n * 7 +
-                    " -" +
-                    Math.abs(n * 7) +
-                    "v-80"
-                  }
-                />
-              ))}
-            </g>
-          ))}
-          {[76, 64, 48].map((n) => (
-            <rect key={n} x={-n / 2} y={-n / 2} width={n} height={n} rx="4" />
-          ))}
-          <path d="M-9 -9h18v18H-9z" />
-        </g>
-      ) : (
-        Array.from({ length: 28 }, (_, i) => (
-          <path
-            key={i}
-            d={
-              "M-20 " +
-              (80 + i * 3) +
-              " C 80 " +
-              (140 - i * 6) +
-              " 95 " +
-              (-100 + i * 10) +
-              " 150 " +
-              (75 + i * 2) +
-              " S220 " +
-              (160 - i * 8) +
-              " 270 20"
-            }
-          />
-        ))
-      )}
-    </svg>
-  );
-}
-export function Tracks({ items }: { items: Entry[] }) {
-  return (
-    <div className="grid">
-      {items.map((e) => (
-        <a key={e.id} className="track" href={"/engineering/" + e.track}>
-          <Diagram hardware={e.track === "hardware"} />
-          <div className="row">
-            {e.track === "software" ? <CodeXml /> : <Cpu />}
-            <ArrowUpRight />
-          </div>
-          <h3>{e.title}</h3>
-          <small>{e.label}</small>
-        </a>
-      ))}
+      <button className="cutIntro" hidden>
+        Skip intro ↓
+      </button>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import Head from "next/head";
 import { ArrowUpRight } from "lucide-react";
-import { Hero, Tracks } from "@/app/hero";
+import { Instrument } from "@/app/instrument";
+import { Hero } from "@/app/hero";
 import {
   Header,
   Footer,
@@ -18,7 +19,7 @@ import {
   type Entry,
 } from "@/lib/content";
 
-// Public overview only needs native links, theme switching and a menu.
+// Interactive enhancements load independently of React hydration.
 // A fresh server render keeps draft visibility in sync with the CMS.
 export const config = { runtime: "nodejs", unstable_runtimeJS: false };
 export async function getServerSideProps() {
@@ -49,7 +50,8 @@ export default function Home({
   const intro = list("profile")[0],
     skills = list("skills"),
     projects = list("projects"),
-    sport = photos("football")[0];
+    sport =
+      photos("football").find((x) => x.id === "10") || photos("football")[0];
   const stories = (section: string) =>
     list(section).map((e) => (
       <Story
@@ -79,7 +81,7 @@ export default function Home({
       <main className="wrap" id="main">
         <>
           {intro && <Hero profile={intro} image={photos("profile")[0]} />}
-          <Tracks items={skills} />
+          <Instrument items={skills} />
           {projects.some((x) => x.featured) && (
             <Group title="Selected work" url="/projects">
               <Projects items={projects.filter((x) => x.featured)} />
@@ -104,7 +106,7 @@ export default function Home({
               </div>
             </a>
           )}
-          {["achievements", "now", "vision"]
+          {["journey", "leadership", "achievements", "now", "vision"]
             .filter((s) => list(s).length)
             .map((s) => (
               <a className="line" key={s} href={"/" + s}>

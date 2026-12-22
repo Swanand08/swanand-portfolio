@@ -1,3 +1,5 @@
+import { Plate } from "../plates";
+import { Chapters } from "../chapters";
 import { type Entry, pathFor } from "@/lib/content";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -158,12 +160,12 @@ export default async function Page({ params, searchParams }: Props) {
           }
         />
       ));
-  const sport = photos("football")[0];
+  const timeline = ["journey", "football", "leadership"].includes(page);
   const social = <Social />;
   return (
     <>
       <Header page={page} visible={visible} />
-      <main className="wrap" id="main">
+      <main className="wrap" id="main" data-page={page}>
         {e ? (
           <section>
             <Link className="text" href="/projects">
@@ -179,9 +181,19 @@ export default async function Page({ params, searchParams }: Props) {
             </div>
             <p className="lead">{e.label}</p>
             <small>{[e.status, e.role].filter(Boolean).join(" · ")}</small>
-            <div className="copy">
+            <Plate e={e} detail />
+            <div className="copy study">
               {e.body.split("\n").map((s, i) => (
-                <p key={i}>{s}</p>
+                <div key={i}>
+                  {i < 2 && (
+                    <small>
+                      {i === 0
+                        ? "Challenge & contribution"
+                        : "Decisions & outcome"}
+                    </small>
+                  )}
+                  <p>{s}</p>
+                </div>
               ))}
             </div>
             {e.flow && <Flow e={e} />}
@@ -229,6 +241,11 @@ export default async function Page({ params, searchParams }: Props) {
                     {page === "recruiter" && (
                       <>
                         {social}
+                        <nav className="jump" aria-label="Recruiter shortcuts">
+                          <a href="#experience">Experience ↓</a>
+                          <a href="#work">Projects ↓</a>
+                          <a href="#awards">Recognition ↓</a>
+                        </nav>
                         <p>
                           {list("journey").find((x) => x.id === "degree")?.body}
                         </p>
@@ -258,34 +275,29 @@ export default async function Page({ params, searchParams }: Props) {
                         </div>
                       ))}
                     </div>
-                    <h2>Relevant experience</h2>
+                    <h2 id="experience">Relevant experience</h2>
                     {stories("experience")}
-                    <h2>Projects</h2>
+                    <h2 id="work">Projects</h2>
                   </>
                 )}
-                <Projects items={projects.filter(match)} />
+                <Projects
+                  compact={page === "recruiter"}
+                  items={projects.filter(match)}
+                />
                 {page === "recruiter" && (
                   <>
-                    <h2>Recognition</h2>
+                    <h2 id="awards">Recognition</h2>
                     {stories("achievements").slice(0, 3)}
                   </>
                 )}
               </>
             ) : (
               <>
-                {page === "football" && sport && (
-                  <img className="wide" src={asset(sport)} alt={sport.title} />
+                {timeline ? (
+                  <Chapters page={page} data={data} />
+                ) : (
+                  stories(page)
                 )}
-                {["journey", "football"].includes(page) && (
-                  <div className="filters">
-                    {list(page).map((x) => (
-                      <a href={"#" + x.id} key={x.id}>
-                        {x.label.split(" · ")[0]}
-                      </a>
-                    ))}
-                  </div>
-                )}
-                {stories(page)}
                 <Gallery
                   items={photos(page).filter((x) => x.label !== "Certificate")}
                 />
