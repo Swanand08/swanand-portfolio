@@ -22,10 +22,18 @@ Keep an encrypted copy of the Git revision, approved media, environment configur
 CSS and SVG replace extra animation and utility dependencies. SQLite keeps owner and contact tests reproducible offline. The hosted deployments use separate PostgreSQL databases. The service uses a single provisioned owner, scrypt password verification and signed, HTTP-only SameSite cookies. There is no password reset endpoint. Protect the private environment file and use a fresh credential pair for rotation. The site does not send telemetry to an external analytics service.
 
 
-## Production record
+## Original manual V2 release
 
-The approved release uses commit 11b6f9e, Vercel deployment dpl_6PAeVifjASNd96FET64YzRdifiCs and the existing swanand-portfolio project. It was built with the production environment using --skip-domain, verified at its unique deployment URL and then promoted. The canonical URL is https://swanand06-portfolio.vercel.app/ and the prior swanand-portfolio-nine.vercel.app redirect is 307. The deployment archive includes vercel.json specifying Next.js and bom1. The platform project retains the original Vite preset as its fallback. The old repository and its main branch were not changed. A push to the old main branch can redeploy Vite. Reconcile Git histories and deployment settings before enabling a source-controlled V2 rollout.
+The approved release uses commit 11b6f9e, Vercel deployment dpl_6PAeVifjASNd96FET64YzRdifiCs and the existing swanand-portfolio project. It was built with the production environment using --skip-domain, verified at its unique deployment URL and then promoted. The canonical URL is https://swanand06-portfolio.vercel.app/ and the prior swanand-portfolio-nine.vercel.app redirect is 307. The deployment archive includes vercel.json specifying Next.js and bom1. This manual release preceded the Git migration. Use it as a known V2 rollback point for the initial Git deployment.
 
 The preceding site is dpl_3SyBNbSjhX2KVnEpEbAmouvgq5W9. For rollback, select this deployment in the existing Vercel project and use Instant Rollback. Check the domain and redirect again. The Vite application does not use the new portfolio tables. Preserve both databases, media, new messages and the V2 release archive for recovery.
 
 Production and preview have separate owner passwords, signing secrets, Supabase projects and limited SQL logins. Store passwords in a password manager and remove local plaintext handoff files after transfer. Do not share database connection files or use those credentials to sign in to the site. Use the live dashboard to update published content without redeployment. Keep exports private and back up before editing. No paid services were enabled.
+
+## Git deployments
+
+The connected project is swanand-portfolio. Production builds from Swanand08/swanand-portfolio on main with the Next.js preset at repository root. Node 24, npm ci and npm run build are the intended settings. The pre-migration Git tip is 2d82b6c. Never use that Vite tree as a fresh production source. Restore a previous working Next.js deployment if needed and fix forward in Git. Check that Vercel’s production commit matches the latest GitHub main commit after release. The original domains and production environment variables stay with the same project.
+
+Git branch previews on this project use the published seed and direct email fallback unless a separate preview database is configured. Never attach the production database to branch previews. The independent password-protected review project is for staging database tests. Deploy there separately for backend changes.
+
+The home page uses the Next.js Pages Router runtimeJS opt-out. Keep the Next.js version locked until the production browser tests pass on a new version. The server-only data module is used exclusively in getServerSideProps and behind the server-only entry point in the App Router. Navigation uses public/navigation.js across both routers. Latin variable fonts are copied from installed font packages at postinstall.

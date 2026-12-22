@@ -34,7 +34,7 @@ test("public pages and recruiter paths", async ({ page, request }) => {
     );
   }
   await page.getByLabel("Switch theme").click();
-  await page.getByText("Recruiter view", { exact: true }).first().click();
+  await page.getByRole("link", { name: "Recruiter view", exact: true }).first().click();
   await page.locator(".filters").getByText("Electronics & hardware").click();
   await expect(page).toHaveURL(/track=hardware/);
   await expect(page.locator(".project")).toHaveCount(3);
@@ -150,4 +150,33 @@ test("private writes, inbox, draft isolation, image publication and removal", as
   expect((await request.get("/media/" + id)).status()).toBe(404);
   expect((await post("logout", { x: "x" })).status()).toBe(200);
   expect((await post("export", { x: "x" })).status()).toBe(403);
+});
+
+test("mobile overview uses native navigation and no framework bundles", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const assets: string[] = [];
+  page.on("request", (request) => {
+    if (request.resourceType() === "script")
+      assets.push(new URL(request.url()).pathname);
+  });
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "Swanand",
+  );
+  expect(assets).toEqual(["/navigation.js"]);
+  await page.getByLabel("More pages").click();
+  await expect(page.locator(".dropdown")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".dropdown")).toBeHidden();
+  await page.getByLabel("Switch theme").click();
+  await page.getByLabel("More pages").click();
+  await page.locator(".dropdown").getByText("Contact", { exact: true }).click();
+  await expect(page).toHaveURL(/\/contact$/);
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.getByLabel("Switch theme").click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.locator(".brand").click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });

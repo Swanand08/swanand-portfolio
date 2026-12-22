@@ -2,9 +2,9 @@
 
 [Live portfolio](https://swanand06-portfolio.vercel.app/) · [Owner dashboard](https://swanand06-portfolio.vercel.app/admin) · [Protected staging](https://swanand-portfolio-v2-review-4y7abxn3i-swanand08.vercel.app/)
 
-Use the live dashboard for public content. Staging and local databases are separate. The existing Vercel project remains connected to the original GitHub main branch. Avoid deploying legacy code from that branch until V2 is integrated there. This release was built from a clean local Git archive.
+Use the live dashboard for public content. Staging and local databases are separate. The production source is the main branch of [Swanand08/swanand-portfolio](https://github.com/Swanand08/swanand-portfolio). Vercel builds new commits with the Next.js preset, npm ci and npm run build. Push feature branches for previews and test before merging. Keep Vite-era code on historical commits only.
 
-Next.js App Router with TypeScript, server-rendered pages, Zod, local fonts and CSS motion. The default public content lives in [lib/seed.ts](lib/seed.ts). Database records override it by ID. No browser has a database key. No account creation, email service, paid model, 3D engine or external photo host is required.
+Next.js with TypeScript, server-rendered pages, Zod, local fonts and CSS motion. The overview is rendered on demand by the Pages Router without shipping the React runtime. A small native script handles navigation and theme selection. Interactive pages and backend routes use the App Router. The browser suite checks the overview script budget on production builds. The default public content lives in [lib/seed.ts](lib/seed.ts). Database records override it by ID. No browser has a database key. No account creation, email service, paid model, 3D engine or external photo host is required.
 
 ## Local setup
 
@@ -18,7 +18,7 @@ npm run dev -- -H localhost
 
 Save the generated password in a password manager. The owner script exclusively creates .env.local and refuses to overwrite existing credentials. Open http://localhost:3000 and /admin. Use localhost consistently since the API checks the exact origin. Without configuration the seed site works with an email link. No form submission is simulated. SQLite lives in .data and must stay on persistent local disk. Avoid cloud sync of private runtime files.
 
-**This review build** runs from D:\SwanandV2-build due to limited space on C. The Git workspace is authoritative. Restart the existing local preview from the D drive with `npm.cmd run dev -- -H localhost`. Edits in the Git workspace require syncing source to the build folder before restarting. Do not upload the temporary build folder. To start a clean build elsewhere use a fresh checkout or git archive. Keep the original media archive private.
+Use a standalone checkout for development. Keep runtime data outside cloud-synced directories.
 
 ## Content workflow
 

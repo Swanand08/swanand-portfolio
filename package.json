@@ -7,7 +7,7 @@
     "dev": "next dev --webpack",
     "build": "next build --webpack",
     "start": "next start",
-    "lint": "oxlint app lib tests",
+    "lint": "oxlint app lib pages public/navigation.js tests",
     "check": "tsc --noEmit",
     "test": "playwright test",
     "owner": "node scripts/owner.mjs",

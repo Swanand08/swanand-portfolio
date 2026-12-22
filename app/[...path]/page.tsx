@@ -1,20 +1,20 @@
+import { type Entry, pathFor } from "@/lib/content";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight, ArrowRight, Download } from "lucide-react";
+import { ArrowUpRight, Download } from "lucide-react";
 import { configured } from "@/lib/auth";
 import { read, enabled } from "@/lib/store";
+import { pages, tracks, email, asset } from "@/lib/content";
+import { Gallery, Contact } from "../ui";
 import {
-  pages,
-  tracks,
-  email,
-  github,
-  linkedin,
-  pathFor,
-  asset,
-  type Entry,
-} from "@/lib/content";
-import { Header, Gallery, Contact } from "../ui";
-import { Hero, Tracks } from "../hero";
+  Header,
+  Footer,
+  Social,
+  Projects,
+  Story,
+  Flow,
+  collections,
+} from "../shared";
 type Props = {
   params: Promise<{ path?: string[] }>;
   searchParams: Promise<{ track?: string }>;
@@ -43,100 +43,6 @@ export async function generateMetadata({ params }: Props) {
     alternates: { canonical: "/" + path.join("/") },
     openGraph: { title, images: ["/share.jpg"] },
   };
-}
-type List = { items: Entry[] };
-function Projects({ items }: List) {
-  return (
-    <div className="grid">
-      {items.map((e) => (
-        <Link className="project" key={e.id} href={pathFor(e)}>
-          <div className="row">
-            <small>
-              {e.track === "all" ? "Software & hardware" : tracks[e.track]}
-            </small>
-            <ArrowUpRight size={19} />
-          </div>
-          <h3>{e.title}</h3>
-          <p>{e.label}</p>
-          <small>{[e.status, e.role].filter(Boolean).join(" · ")}</small>
-        </Link>
-      ))}
-    </div>
-  );
-}
-function Story({ e }: { e: Entry }) {
-  return (
-    <article
-      id={e.id}
-      className={
-        ["journey", "football"].includes(e.section) ? "milestone" : undefined
-      }
-    >
-      <div>
-        <small>{e.label}</small>
-        {e.role && <p>{e.role}</p>}
-      </div>
-      <div>
-        <h3>{e.title}</h3>
-        {e.body.split("\n").map((p, i) => (
-          <p key={i}>{p}</p>
-        ))}
-        {e.status && <strong>{e.status}</strong>}
-        {e.stack && <p>{e.stack}</p>}
-        {e.flow && <Flow e={e} />}
-        {e.link && (
-          <a className="text" href={e.link}>
-            View source ↗
-          </a>
-        )}
-        {e.related === "research" && (
-          <Link className="text" href="/research">
-            Read about the research →
-          </Link>
-        )}
-      </div>
-    </article>
-  );
-}
-function Flow({ e }: { e: Entry }) {
-  return (
-    <details open>
-      <summary>
-        {e.status === "In development"
-          ? "Planned architecture"
-          : "How it works"}
-      </summary>
-      <ol className="flow">
-        {e.flow.split(">").map((s, i) => (
-          <li key={i}>
-            <small>0{i + 1}</small>
-            {s}
-          </li>
-        ))}
-      </ol>
-    </details>
-  );
-}
-function Group({
-  title,
-  url,
-  children,
-}: {
-  title: string;
-  url: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section>
-      <div className="row between">
-        <h2>{title}</h2>
-        <Link className="text" href={url}>
-          View all <ArrowRight size={16} />
-        </Link>
-      </div>
-      {children}
-    </section>
-  );
 }
 async function Repo({ link }: { link: string }) {
   if (!link) return null;
@@ -181,32 +87,8 @@ export default async function Page({ params, searchParams }: Props) {
         </section>
       </main>
     );
-  const list = (s: string) => data.filter((e) => e.section === s);
-  const photos = (related: string) =>
-    list("media").filter((e) => e.related === related);
-  const visible = [
-    "engineering",
-    "projects",
-    "about",
-    "journey",
-    "experience",
-    "research",
-    "football",
-    "leadership",
-    "achievements",
-    "beyond-engineering",
-    "now",
-    "vision",
-    "reflections",
-    "resume",
-    "recruiter",
-    "contact",
-  ].filter(
-    (s) =>
-      ["engineering", "contact", "recruiter"].includes(s) || list(s).length,
-  );
-  const intro = list("profile")[0],
-    skills = list("skills"),
+  const { list, photos, visible } = collections(data);
+  const skills = list("skills"),
     projects = list("projects"),
     e = projects.find((x) => x.id === id);
   const selected =
@@ -276,68 +158,13 @@ export default async function Page({ params, searchParams }: Props) {
           }
         />
       ));
-  const social = (
-    <div className="row">
-      <a href={"mailto:" + email}>{email}</a>
-      <a href={github}>GitHub ↗</a>
-      <a href={linkedin}>LinkedIn ↗</a>
-    </div>
-  );
   const sport = photos("football")[0];
+  const social = <Social />;
   return (
     <>
       <Header page={page} visible={visible} />
       <main className="wrap" id="main">
-        {!page ? (
-          <>
-            {intro && <Hero profile={intro} image={photos("profile")[0]} />}
-            <Tracks items={skills} />
-            {projects.some((x) => x.featured) && (
-              <Group title="Selected work" url="/projects">
-                <Projects items={projects.filter((x) => x.featured)} />
-              </Group>
-            )}
-            {!!list("experience").length && (
-              <Group title="Experience" url="/experience">
-                {stories("experience")}
-              </Group>
-            )}
-            {sport && visible.includes("football") && (
-              <Link href="/football" className="banner">
-                <img src={asset(sport)} alt={sport.title} loading="lazy" />
-                <div>
-                  <small>Football & refereeing</small>
-                  <h2>Three seasons without a title.</h2>
-                  <p>
-                    From my first training sessions in Satara to captaining my
-                    college team.
-                  </p>
-                  <span className="text">Follow the journey →</span>
-                </div>
-              </Link>
-            )}
-            {["achievements", "now", "vision"]
-              .filter((s) => list(s).length)
-              .map((s) => (
-                <Link className="line" key={s} href={"/" + s}>
-                  <small>{pages[s as keyof typeof pages]}</small>
-                  {list(s)[0].title}
-                  <ArrowUpRight />
-                </Link>
-              ))}
-            <script
-              type="application/ld+json"
-              dangerouslySetInnerHTML={{
-                __html: JSON.stringify({
-                  "@context": "https://schema.org",
-                  "@type": "Person",
-                  name: "Swanand Nalawade",
-                  sameAs: [github, linkedin],
-                }),
-              }}
-            />
-          </>
-        ) : e ? (
+        {e ? (
           <section>
             <Link className="text" href="/projects">
               ← All projects
@@ -482,19 +309,7 @@ export default async function Page({ params, searchParams }: Props) {
           </section>
         )}
       </main>
-      <footer className="wrap">
-        <div className="row between">
-          <Link href="/contact">Get in touch ↗</Link>
-          {social}
-        </div>
-        <div className="row">
-          {visible.map((s) => (
-            <Link key={s} href={"/" + s}>
-              {pages[s as keyof typeof pages]}
-            </Link>
-          ))}
-        </div>
-      </footer>
+      <Footer visible={visible} />
     </>
   );
 }

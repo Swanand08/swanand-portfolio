@@ -1,4 +1,5 @@
 export default {
+  outputFileTracingRoot: process.cwd(),
   poweredByHeader: false,
   devIndicators: false,
   outputFileTracingIncludes: { "/media/*": ["./media/*"] },

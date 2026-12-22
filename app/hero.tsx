@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -80,12 +79,12 @@ export function Hero({ profile, image }: { profile: Entry; image?: Entry }) {
         </h2>
         <p>{profile.body}</p>
         <div className="row">
-          <Link className="button primary" href="/projects">
+          <a className="button primary" href="/projects">
             Explore work <ArrowRight size={18} />
-          </Link>
-          <Link className="button" href="/resume">
+          </a>
+          <a className="button" href="/resume">
             <FileText size={17} /> Résumés
-          </Link>
+          </a>
         </div>
       </div>
       {image && <Portrait image={image} />}
@@ -153,7 +152,7 @@ export function Tracks({ items }: { items: Entry[] }) {
   return (
     <div className="grid">
       {items.map((e) => (
-        <Link key={e.id} className="track" href={"/engineering/" + e.track}>
+        <a key={e.id} className="track" href={"/engineering/" + e.track}>
           <Diagram hardware={e.track === "hardware"} />
           <div className="row">
             {e.track === "software" ? <CodeXml /> : <Cpu />}
@@ -161,7 +160,7 @@ export function Tracks({ items }: { items: Entry[] }) {
           </div>
           <h3>{e.title}</h3>
           <small>{e.label}</small>
-        </Link>
+        </a>
       ))}
     </div>
   );
