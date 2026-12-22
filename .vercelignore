@@ -1,0 +1,15 @@
+reference/
+.env*
+!.env.example
+node_modules/
+.next/
+.vercel/
+.data/
+*.tsbuildinfo
+test-results/
+playwright-report/
+next-env.d.ts
+docs/
+AGENTS.md
+tests/
+.data-owner.txt
