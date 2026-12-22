@@ -1,5 +1,6 @@
 import { Plate } from "../plates";
-import { Chapters } from "../chapters";
+import { Photo } from "../photo";
+import { Chapters, shownPhotos } from "../chapters";
 import { type Entry, pathFor } from "@/lib/content";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -176,7 +177,7 @@ export default async function Page({ params, searchParams }: Props) {
               {photos(e.id)
                 .filter((x) => x.label === "Logo")
                 .map((x) => (
-                  <img key={x.id} src={asset(x)} alt={x.title} />
+                  <Photo key={x.id} item={x} view="logo" />
                 ))}
             </div>
             <p className="lead">{e.label}</p>
@@ -299,6 +300,17 @@ export default async function Page({ params, searchParams }: Props) {
                   stories(page)
                 )}
                 <Gallery
+                  shown={
+                    timeline
+                      ? shownPhotos(page, list(page)).filter((id) =>
+                          photos(page).some(
+                            (x) =>
+                              x.id === id &&
+                              x.source === "Owner archive #" + id,
+                          ),
+                        )
+                      : []
+                  }
                   items={photos(page).filter((x) => x.label !== "Certificate")}
                 />
                 {photos(page).some((x) => x.label === "Certificate") && (

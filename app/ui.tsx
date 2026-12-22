@@ -2,8 +2,15 @@
 import { useRef, useState } from "react";
 
 import { ArrowUpRight, X, ArrowLeft, ArrowRight, Expand } from "lucide-react";
+import { Photo, ratio } from "./photo";
 import { asset, type Entry } from "@/lib/content";
-export function Gallery({ items }: { items: Entry[] }) {
+export function Gallery({
+  items,
+  shown = [],
+}: {
+  items: Entry[];
+  shown?: string[];
+}) {
   const ref = useRef<HTMLDialogElement>(null),
     [i, set] = useState(0);
   if (!items.length) return null;
@@ -12,25 +19,44 @@ export function Gallery({ items }: { items: Entry[] }) {
   }
   return (
     <div
+      data-series={items[0].related}
       className={
         items[0].label === "Certificate" ? "photos certificates" : "photos"
       }
     >
-      {items.map((e, n) => (
+      {shown.length > 0 && (
         <button
-          key={e.id}
+          className="archiveLink text"
           onClick={() => {
-            set(n);
+            set(0);
             ref.current?.showModal();
           }}
         >
-          <img loading="lazy" src={asset(e)} alt={e.title} />
-          <span>
-            {e.body}
-            <Expand size={17} />
-          </span>
+          All {items.length} photographs <Expand size={16} />
         </button>
-      ))}
+      )}
+      {items.map(
+        (e, n) =>
+          !shown.includes(e.id) && (
+            <button
+              key={e.id}
+              style={{
+                flexGrow: ratio(e),
+                flexBasis: Math.round(295 * ratio(e)) + "px",
+              }}
+              onClick={() => {
+                set(n);
+                ref.current?.showModal();
+              }}
+            >
+              <Photo item={e} />
+              <span>
+                {e.body}
+                <Expand size={17} />
+              </span>
+            </button>
+          ),
+      )}
       <dialog
         ref={ref}
         aria-label="Image viewer"
@@ -52,7 +78,7 @@ export function Gallery({ items }: { items: Entry[] }) {
             <X />
           </button>
         </div>
-        <img src={asset(items[i])} alt={items[i].title} />
+        <Photo item={items[i]} view="viewer" priority />
         <div className="row">
           <button aria-label="Previous" onClick={() => move(-1)}>
             <ArrowLeft />

@@ -56,3 +56,50 @@ test("The intro is skippable and never repeats in a session", async ({
   await page.reload();
   await expect(page.locator("body")).not.toHaveClass(/play/);
 });
+
+test("Photo framing respects the source and keeps the cover face clear", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const width of [320, 390, 701, 820, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 940 });
+    for (const path of [
+      "/",
+      "/football",
+      "/achievements",
+      "/projects/ecg",
+      "/about",
+      "/beyond-engineering",
+      "/leadership",
+      "/journey",
+    ]) {
+      await page.goto(path);
+      const problems = await page.evaluate(async () => {
+        const failures: string[] = [];
+        if (document.documentElement.scrollWidth > innerWidth + 1)
+          failures.push("overflow");
+        for (const photo of document.querySelectorAll<HTMLImageElement>(
+          "main img:not(dialog img)",
+        )) {
+          photo.loading = "eager";
+          await photo.decode();
+          const box = photo.getBoundingClientRect(),
+            style = getComputedStyle(photo);
+          if (box.left < -1 || box.right > innerWidth + 1 || box.width < 1)
+            failures.push(photo.alt);
+          if (photo.dataset.view === "cover") {
+            const faceBottom = box.top + box.height * 0.48;
+            const insert = document
+              .querySelector(".coverPhoto figure")
+              ?.getBoundingClientRect();
+            if (insert && insert.top < faceBottom)
+              failures.push("inset too high");
+          } else if (style.objectFit !== "contain")
+            failures.push("cropped " + photo.alt);
+        }
+        return failures;
+      });
+      expect(problems, path + " " + width).toEqual([]);
+    }
+  }
+});

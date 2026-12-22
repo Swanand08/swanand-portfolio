@@ -1,4 +1,5 @@
-import { asset, type Entry } from "@/lib/content";
+import { Photo } from "./photo";
+import { type Entry } from "@/lib/content";
 import { collections } from "./shared";
 
 const frames: Record<string, string> = {
@@ -13,6 +14,12 @@ const frames: Record<string, string> = {
   edc: "6",
   tesa: "22",
 };
+export function shownPhotos(page: string, entries: Entry[]) {
+  return [
+    ...(page === "football" ? ["12"] : []),
+    ...entries.map((e) => frames[e.id]).filter(Boolean),
+  ];
+}
 export function Chapters({ page, data }: { page: string; data: Entry[] }) {
   const { list, photos, visible } = collections(data);
   const sport = page === "football";
@@ -22,13 +29,11 @@ export function Chapters({ page, data }: { page: string; data: Entry[] }) {
     <>
       {sport && cover && (
         <div className="stadium">
-          <img src={asset(cover)} alt={cover.title} />
+          <Photo item={cover} priority />
           <div>
             <small>Satara / Pune</small>
             <h2>
-              Three seasons.
-              <br />
-              No title.
+              From Satara to <em>captaincy.</em>
             </h2>
             <p>I kept coming back to train.</p>
           </div>
@@ -43,10 +48,18 @@ export function Chapters({ page, data }: { page: string; data: Entry[] }) {
       </div>
       {entries.map((e, i) => {
         const img = list("media").find(
-          (pic) => pic.id === frames[e.id] && pic.label !== "Certificate",
+          (pic) =>
+            pic.id === frames[e.id] &&
+            pic.source === "Owner archive #" + pic.id &&
+            pic.label !== "Certificate",
         );
         return (
-          <article key={e.id} id={e.id} className="chapter">
+          <article
+            key={e.id}
+            id={e.id}
+            className="chapter"
+            data-index={String(i + 1).padStart(2, "0")}
+          >
             <div>
               <small>
                 0{i + 1}　/　{e.label}
@@ -68,7 +81,7 @@ export function Chapters({ page, data }: { page: string; data: Entry[] }) {
             </div>
             {img && (
               <figure>
-                <img loading="lazy" src={asset(img)} alt={img.title} />
+                <Photo item={img} />
                 <figcaption>{img.title}</figcaption>
               </figure>
             )}

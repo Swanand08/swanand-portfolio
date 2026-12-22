@@ -56,23 +56,7 @@
     skip.hidden = false;
     skip.onclick = finish;
     document.addEventListener("keydown", onKey);
-    setTimeout(finish, 1400);
-  }
-  if (matchMedia("(pointer:fine) and (min-width:951px)").matches) {
-    let frame = 0;
-    hero.addEventListener("pointermove", (e) => {
-      if (!motion.matches || frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        const r = hero.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width,
-          y = (e.clientY - r.top) / r.height;
-        hero.style.setProperty("--px", 50 + x * 42 + "%");
-        hero.style.setProperty("--py", 20 + y * 60 + "%");
-        hero.style.setProperty("--dx", (x - 0.5) * 24 + "px");
-        hero.style.setProperty("--dy", (y - 0.5) * 16 + "px");
-      });
-    });
+    setTimeout(finish, 950);
   }
   const panel = document.querySelector(".bench");
   if (!panel || !window.IntersectionObserver) return;

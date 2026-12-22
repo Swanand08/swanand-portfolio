@@ -1,3 +1,4 @@
+import { Photo } from "@/app/photo";
 import Head from "next/head";
 import { ArrowUpRight } from "lucide-react";
 import { Instrument } from "@/app/instrument";
@@ -10,14 +11,7 @@ import {
   Group,
   collections,
 } from "@/app/shared";
-import {
-  pages,
-  github,
-  linkedin,
-  email,
-  asset,
-  type Entry,
-} from "@/lib/content";
+import { pages, github, linkedin, email, type Entry } from "@/lib/content";
 
 // Interactive enhancements load independently of React hydration.
 // A fresh server render keeps draft visibility in sync with the CMS.
@@ -80,7 +74,15 @@ export default function Home({
       <Header page="" visible={visible} />
       <main className="wrap" id="main">
         <>
-          {intro && <Hero profile={intro} image={photos("profile")[0]} />}
+          {intro && (
+            <Hero
+              profile={intro}
+              image={photos("profile")[0]}
+              pitch={photos("football").find(
+                (x) => x.id === "12" && x.source === "Owner archive #12",
+              )}
+            />
+          )}
           <Instrument items={skills} />
           {projects.some((x) => x.featured) && (
             <Group title="Selected work" url="/projects">
@@ -94,7 +96,7 @@ export default function Home({
           )}
           {sport && visible.includes("football") && (
             <a href="/football" className="banner">
-              <img src={asset(sport)} alt={sport.title} loading="lazy" />
+              <Photo item={sport} />
               <div>
                 <small>Football & refereeing</small>
                 <h2>Three seasons without a title.</h2>
