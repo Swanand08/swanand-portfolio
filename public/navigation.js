@@ -56,7 +56,17 @@
     skip.hidden = false;
     skip.onclick = finish;
     document.addEventListener("keydown", onKey);
-    setTimeout(finish, 950);
+    setTimeout(finish, 1250);
+  }
+  if (motion.matches && matchMedia("(pointer:fine)").matches) {
+    hero.onpointermove = (e) => {
+      const r = hero.getBoundingClientRect();
+      hero.style.setProperty(
+        "--tilt",
+        ((e.clientX - r.left) / r.width - 0.5) * 22 + "px",
+      );
+    };
+    hero.onpointerleave = () => hero.style.removeProperty("--tilt");
   }
   const panel = document.querySelector(".bench");
   if (!panel || !window.IntersectionObserver) return;

@@ -41,10 +41,10 @@ export async function generateMetadata({ params }: Props) {
     .join(" · ");
   return {
     title,
-    description: item?.label || desc,
+    description: item?.label || pages[p as keyof typeof pages] + " · " + desc,
     metadataBase: new URL(origin),
     alternates: { canonical: "/" + path.join("/") },
-    openGraph: { title, images: ["/share.jpg"] },
+    openGraph: { title, url: "/" + path.join("/"), images: ["/share.jpg"] },
   };
 }
 async function Repo({ link }: { link: string }) {
@@ -208,7 +208,9 @@ export default async function Page({ params, searchParams }: Props) {
             <h1>
               {page === "engineering" && track !== "all"
                 ? tracks[track]
-                : title}
+                : page === "recruiter"
+                  ? "Swanand Nalawade"
+                  : title}
             </h1>
             {page === "contact" ? (
               <div className="grid">
@@ -241,6 +243,11 @@ export default async function Page({ params, searchParams }: Props) {
                   <>
                     {page === "recruiter" && (
                       <>
+                        <p>
+                          Final-year ENTC student at PVGCOET, Pune. I work
+                          across AI applications, computer vision, embedded
+                          systems and signal processing.
+                        </p>
                         {social}
                         <nav className="jump" aria-label="Recruiter shortcuts">
                           <a href="#experience">Experience ↓</a>

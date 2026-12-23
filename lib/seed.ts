@@ -164,7 +164,7 @@ add(
   "experience",
   "iit",
   "IIT Bombay",
-  "I worked on thermographic image processing in MATLAB, from preprocessing and region segmentation to spatial filtering, FFT analysis and feature extraction.",
+  "As a project intern, I worked on thermographic image processing in MATLAB, from preprocessing and region segmentation to spatial filtering, FFT analysis and feature extraction. Comparing the same region in the image and frequency domains helped me understand which features to carry into our risk rules. The team is seeking a publication venue.",
   "Oct 2025 – Mar 2026",
   { role: "Project Intern", related: "research" },
 );
@@ -191,7 +191,7 @@ add(
   "about",
   "roots",
   "Growing up in Satara",
-  "I was born in Nashik and grew up in Satara. My father’s discipline shaped my idea of work. I’m usually quiet in a new room. Give me a team, a deadline or a football and that changes.",
+  "My father’s Army posting took our family to Nashik, where I was born. I grew up in Satara. Watching him work toward a career in the police after his Army service gave me an early example of how to start again. My father’s discipline shaped my idea of work. I’m usually quiet in a new room. Give me a team, a deadline or a football and that changes.",
   "Maharashtra",
 );
 add(
@@ -200,6 +200,20 @@ add(
   "Why electronics?",
   "I didn’t want to choose between writing code and building circuits. Electronics and telecommunication gave me a way to do both. Hackathons with friends made me curious about AI, and my first semester of second year was when engineering began to click.",
   "Pune",
+);
+add(
+  "journey",
+  "origin",
+  "An Army posting in Nashik",
+  "I was born in Nashik and grew up in Satara. My father served in the Army. Later, I watched him work toward joining the police. His willingness to begin again has stayed with me.",
+  "Early years",
+);
+add(
+  "journey",
+  "school",
+  "School and the training ground",
+  "By Class 6, I was fitting football around my schoolwork. At PACANGAN FOOTBALL CLUB, three years went by without a tournament win. In 2019 I wore Satara colours at the U14 state championship.",
+  "Class 6 · Satara",
 );
 add(
   "journey",
@@ -224,6 +238,13 @@ add(
 );
 add(
   "journey",
+  "turn",
+  "When engineering clicked",
+  "I chose ENTC because I wanted to write software and work with circuits. In second year the two started to fit together. Hackathons with friends introduced me to AI and the challenge of building something useful under a deadline.",
+  "Second year",
+);
+add(
+  "journey",
   "practice",
   "Two ways of seeing an image",
   "In the same academic year I worked on real-time computer vision at Optifocus and thermographic signal processing with IIT Bombay.",
@@ -235,6 +256,20 @@ add(
   "From one controller to a team of robots",
   "My final-year team is exploring cooperative robotics with Synergia.",
   "2026 – 2027",
+);
+add(
+  "journey",
+  "future",
+  "What I want to build next",
+  "I’m finishing Synergia and contributing to Forge while captaining the college team and working with EDC. I want to learn in industry before building an international company. If I fall ten times, I want the courage to get up an eleventh.",
+  "Looking ahead",
+);
+add(
+  "leadership",
+  "team",
+  "PVGCOET football captain",
+  "I captain our college side. Missing the final Maharashtra U20 selection taught me how much a teammate needs support after a difficult result.",
+  "Third and fourth year",
 );
 add(
   "football",
@@ -291,6 +326,13 @@ add(
   "Teqball India",
   "I completed the Level II referee workshop in Mumbai. I’ve officiated at national championships and Indian team selection events.",
   "January 2025 · Referee",
+);
+add(
+  "leadership",
+  "arjuna",
+  "Team Arjuna",
+  "I led our team to first place at Avishkar DevClash at Zeal College of Engineering & Research in Pune.",
+  "Hackathon · April 2026",
 );
 add(
   "leadership",
@@ -421,7 +463,7 @@ for (const [id, related, title] of [
   ["57", "mednav", "MedNav search interface"],
   ["14", "football", "In college colours with the squad"],
   ["22", "football", "The team together at sunset"],
-  ["25", "football", "At the stadium in Jalna"],
+  ["25", "football", "At a railway platform"],
   ["60", "football", "Meeting the captains before kick-off"],
   ["62", "football", "With fellow officials at the futsal nationals"],
   ["69", "football", "Teqball referee training in Mumbai"],

@@ -16,9 +16,21 @@ const models: Record<string, string[]> = {
   traffic: ["North–south", "Clear junction", "East–west"],
   synergia: ["Locate task", "Assign roles", "Cooperate"],
   forge: ["Camera view", "Form concept", "Progress"],
+  packright: ["Order", "Inventory", "Shortage"],
+  atomquest: ["Draft", "Measure", "Review"],
   mednav: ["Search", "Results", "SOS flag"],
 };
 const notes: Record<string, string[]> = {
+  packright: [
+    "An order needs 12 units in this example.",
+    "Only eight units are in stock.",
+    "Four more units are needed before production.",
+  ],
+  atomquest: [
+    "Improve delivery is too vague to review.",
+    "A time target makes the objective measurable.",
+    "A manager can review the target and arrange check-ins.",
+  ],
   launchpad: [
     "Research gathers context for the idea.",
     "Product turns the idea into requirements.",
@@ -63,6 +75,51 @@ const notes: Record<string, string[]> = {
 const series = (n: number) => Array.from({ length: n }, (_, i) => i);
 function Drawing({ id, step }: { id: string; step: number }) {
   const x = step === 0 ? 0 : step === 1 ? 1 : 2;
+  if (id === "packright")
+    return (
+      <>
+        {series(12).map((i) => (
+          <rect
+            key={i}
+            x={86 + (i % 6) * 74}
+            y={50 + Math.floor(i / 6) * 88}
+            width="60"
+            height="68"
+            rx="5"
+            style={{
+              fill:
+                i < 8 || !x
+                  ? "currentColor"
+                  : x === 1
+                    ? "transparent"
+                    : "#ff8665",
+            }}
+          />
+        ))}
+        <text x="300" y="260">
+          {["Order · 12 units", "Stock · 8 units", "Shortfall · 4 units"][x]}
+        </text>
+      </>
+    );
+  if (id === "atomquest")
+    return (
+      <>
+        <path d="M90 150H510" className="runner" />
+        {models.atomquest.map((v, i) => (
+          <g key={v}>
+            <circle
+              cx={100 + i * 200}
+              cy="150"
+              r="68"
+              strokeWidth={i === x ? 7 : 1}
+            />
+            <text x={100 + i * 200} y="155">
+              {v}
+            </text>
+          </g>
+        ))}
+      </>
+    );
   if (id === "launchpad")
     return (
       <>
@@ -162,6 +219,18 @@ function Drawing({ id, step }: { id: string; step: number }) {
                 x === (i % 2) * 2 ? "#49f1ac" : x === 1 ? "#ffbe44" : "#ff635c"
               }
             />
+            {i % 2 === 1 &&
+              x === 0 &&
+              [52, 104].map((d) => (
+                <rect
+                  key={d}
+                  x="250"
+                  y={17 - d}
+                  width="28"
+                  height="40"
+                  rx="6"
+                />
+              ))}
             <path d="M242 76h45" strokeDasharray="4 4" />
             <rect
               className="car"
@@ -218,7 +287,7 @@ function Drawing({ id, step }: { id: string; step: number }) {
             />
           ))
         ) : (
-          <>
+          <g>
             <circle cx="308" cy="99" r="18" />
             <path
               strokeWidth="8"
@@ -238,7 +307,7 @@ function Drawing({ id, step }: { id: string; step: number }) {
                 </text>
               </g>
             )}
-          </>
+          </g>
         )}
       </>
     );
@@ -271,19 +340,23 @@ export function Plate({ e, detail = false }: { e: Entry; detail?: boolean }) {
   const steps = models[e.id];
   if (!Array.isArray(steps)) return null;
   const caption =
-    e.id === "synergia"
-      ? "Coordination concept · Simulation in development"
-      : e.id === "forge"
-        ? "UI concept · Form feedback is planned"
-        : e.id === "ecg"
-          ? "Illustrative waveform · Synthetic data"
-          : e.id === "mednav"
-            ? "Interface study · Hackathon prototype"
-            : e.id === "traffic"
-              ? "Illustrative sequence · Hardware prototype"
-              : e.id === "gurukul"
-                ? "Practice model · Example data"
-                : "Eight agents · Routing diagram";
+    e.id === "packright"
+      ? "Illustrative stock check"
+      : e.id === "atomquest"
+        ? "Goal review example"
+        : e.id === "synergia"
+          ? "Coordination concept · Simulation in development"
+          : e.id === "forge"
+            ? "UI concept · Form feedback is planned"
+            : e.id === "ecg"
+              ? "Illustrative waveform · Synthetic data"
+              : e.id === "mednav"
+                ? "Interface study · Hackathon prototype"
+                : e.id === "traffic"
+                  ? "Illustrative sequence · Hardware prototype"
+                  : e.id === "gurukul"
+                    ? "Practice model · Example data"
+                    : "Eight agents · Routing diagram";
   return (
     <div className="plate" data-art={e.id}>
       {detail && (

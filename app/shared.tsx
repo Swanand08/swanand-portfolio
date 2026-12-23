@@ -18,7 +18,14 @@ import {
   type Entry,
 } from "@/lib/content";
 export function Header({ page, visible }: { page: string; visible: string[] }) {
-  const main = ["", "engineering", "projects", "football", "contact"];
+  const main = [
+    "",
+    "engineering",
+    "projects",
+    "experience",
+    "football",
+    "contact",
+  ];
   const nav = (id: string) => (
     <a
       key={id}
@@ -214,14 +221,33 @@ export function Footer({ visible }: { visible: string[] }) {
   return (
     <footer className="wrap">
       <div className="row between">
-        <a href="/contact">Get in touch ↗</a>
+        <a href="/contact">Let’s work together ↗</a>
         <Social />
       </div>
-      <div className="row">
-        {visible.map((s) => (
-          <a key={s} href={"/" + s}>
-            {pages[s as keyof typeof pages]}
-          </a>
+      <div className="directory">
+        {[
+          ["Engineering", "engineering", "projects", "experience", "research"],
+          ["Background", "about", "journey", "leadership", "achievements"],
+          [
+            "Life & goals",
+            "football",
+            "beyond-engineering",
+            "now",
+            "vision",
+            "reflections",
+          ],
+          ["Recruiting", "recruiter", "resume", "contact"],
+        ].map(([name, ...ids]) => (
+          <div key={name}>
+            <small>{name}</small>
+            {ids
+              .filter((id) => visible.includes(id))
+              .map((id) => (
+                <a key={id} href={"/" + id}>
+                  {pages[id as keyof typeof pages]}
+                </a>
+              ))}
+          </div>
         ))}
       </div>
     </footer>

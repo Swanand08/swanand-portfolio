@@ -71,5 +71,68 @@ export function mount(panel) {
   }
   range.parentElement.hidden = false;
   range.oninput = () => stack.style.setProperty("--angle", range.value + "deg");
-  panel.classList.add("assembled");
+
+  const controls = document.createElement("div");
+  controls.className = "layerKeys";
+  const layers = [stack.querySelector(".pcb")];
+  for (const path of [
+    "M22 45H78V155H180V54H113V21 M22 112H56V185H158",
+    "M10 100H50L75 42L105 165L136 74L150 100H194",
+    "M60 59L21 100L60 141M140 59L179 100L140 141M119 30L81 170",
+  ]) {
+    const plane = document.createElement("div");
+    plane.className = "plane bridge";
+    const art = svg.cloneNode(false);
+    art.setAttribute("viewBox", "0 0 200 200");
+    const line = document.createElementNS(svg.namespaceURI, "path");
+    line.setAttribute("d", path);
+    art.append(line);
+    plane.append(art);
+    stack.append(plane);
+    layers.push(plane);
+  }
+  layers.push(layer);
+  const explanations = [
+    "Sensors turn physical changes into electrical signals.",
+    "Firmware samples inputs and controls outputs.",
+    "Filters suppress noise before features are measured.",
+    "Applications connect processed data to people.",
+    "Models interpret patterns or coordinate specialised agents.",
+  ];
+  ["Sensors", "Firmware", "DSP", "Software", "AI"].forEach((name, i) => {
+    layers[i].style.setProperty("--z", (i - 2) * 54 + "px");
+    const key = document.createElement("button");
+    key.textContent = name;
+    key.setAttribute("aria-pressed", "false");
+    key.onclick = () => {
+      const active = key.getAttribute("aria-pressed") !== "true";
+      for (const btn of buttons) btn.setAttribute("aria-pressed", "false");
+      panel.dataset.focus = "";
+      for (const btn of controls.children)
+        btn.setAttribute("aria-pressed", String(active && btn === key));
+      layers.forEach((plane, n) =>
+        plane.classList.toggle("muted", active && n !== i),
+      );
+      readout.textContent = active ? explanations[i] : reset;
+    };
+    controls.append(key);
+  });
+  buttons.forEach((btn) =>
+    btn.addEventListener("click", () => {
+      for (const key of controls.children)
+        key.setAttribute("aria-pressed", "false");
+      layers.forEach((plane, n) =>
+        plane.classList.toggle(
+          "muted",
+          panel.dataset.focus === "software"
+            ? n < 2
+            : panel.dataset.focus === "hardware"
+              ? n > 2
+              : false,
+        ),
+      );
+    }),
+  );
+  readout.before(controls);
+  requestAnimationFrame(() => panel.classList.add("assembled"));
 }

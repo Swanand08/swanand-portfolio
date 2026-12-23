@@ -22,6 +22,8 @@ test("Keyboard control, low-powered mobile and independent project studies", asy
     await page.getByText("Trace the " + side).press("Enter");
     await expect(page.locator(".model output")).toContainText(result);
   }
+  await page.getByRole("button", { name: "DSP", exact: true }).press("Enter");
+  await expect(page.locator(".model output")).toContainText("Filters");
   await cdp.send("Emulation.setCPUThrottlingRate", { rate: 1 });
   for (const id of [
     "ecg",
@@ -31,6 +33,8 @@ test("Keyboard control, low-powered mobile and independent project studies", asy
     "forge",
     "synergia",
     "mednav",
+    "packright",
+    "atomquest",
   ]) {
     await page.goto("/projects/" + id);
     const radios = page.getByRole("radio");

@@ -4,7 +4,8 @@ import { collections } from "./shared";
 
 const frames: Record<string, string> = {
   begin: "10",
-  home: "77",
+  turn: "39",
+  future: "8",
   camp: "25",
   captain: "14",
   official: "60",
@@ -12,7 +13,7 @@ const frames: Record<string, string> = {
   teqball: "69",
   degree: "43",
   edc: "6",
-  tesa: "22",
+  team: "22",
 };
 export function shownPhotos(page: string, entries: Entry[]) {
   return [
